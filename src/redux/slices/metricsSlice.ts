@@ -1,6 +1,18 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-const initialState = {
+interface KPI {
+  revenue: number;
+  users: number;
+  bounce: number;
+  conversion: number;
+}
+
+interface MetricsState {
+  kpi: KPI;
+  loading: boolean;
+}
+
+const initialState: MetricsState = {
   kpi: { revenue: 0, users: 0, bounce: 0, conversion: 0 },
   loading: false,
 };
@@ -12,7 +24,7 @@ const metricsSlice = createSlice({
     fetchMetricsStart: (state) => {
       state.loading = true;
     },
-    fetchMetricsSuccess: (state, action) => {
+    fetchMetricsSuccess: (state, action: PayloadAction<KPI>) => {
       state.kpi = action.payload;
       state.loading = false;
     },

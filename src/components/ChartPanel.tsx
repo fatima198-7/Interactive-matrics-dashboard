@@ -1,4 +1,5 @@
 "use client";
+
 import {
   LineChart,
   Line,
@@ -13,7 +14,27 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-const data = {
+interface LineDataPoint {
+  name: string;
+  revenue: number;
+}
+
+interface BarDataPoint {
+  name: string;
+  value: number;
+}
+
+interface PieDataPoint {
+  name: string;
+  value: number;
+  [key: string]: string | number; // <-- Required by Recharts
+}
+
+const data: {
+  line: LineDataPoint[];
+  bar: BarDataPoint[];
+  pie: PieDataPoint[];
+} = {
   line: [
     { name: "Mon", revenue: 400 },
     { name: "Tue", revenue: 800 },
@@ -33,7 +54,7 @@ const data = {
   ],
 };
 
-const COLORS = ["#0088FE", "#00C49F", "#FFBB28"];
+const COLORS: string[] = ["#0088FE", "#00C49F", "#FFBB28"];
 
 export default function ChartPanel() {
   return (

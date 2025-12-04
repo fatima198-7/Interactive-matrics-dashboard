@@ -16,13 +16,13 @@ export default function Sidebar() {
         >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
-        {/* <ModeToggle /> */}
+        <ModeToggle />
       </div>
 
       {/* Sidebar */}
       <aside
         className={`
-          sm:w-60 w-52 bg-white dark:bg-[#fff0] p-4 rounded-2xl shadow-md shadow-amber-700
+          sm:w-60 w-52  p-4 rounded-2xl shadow-md bg-yellow-700 shadow-amber-700
           fixed sm:static left-0 top-0 sm:h-auto h-full z-20
           transform transition-transform duration-300
           sm:translate-x-0 ${open ? "translate-x-0" : "-translate-x-64"}
